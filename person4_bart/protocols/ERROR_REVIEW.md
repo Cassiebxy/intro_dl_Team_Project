@@ -2,6 +2,8 @@
 
 This independently drafted protocol is pending team approval for C0. Use automated literal checks to locate potential issues and human review to assess functional equivalence.
 
+The [held-out review package](../results/bfcl_v1/final_review/README.md) contains all 114 BART inputs and outputs, stable request links, and an independent reviewer sheet based on this protocol.
+
 ## What to check in each case
 
 1. Check the tool's capabilities, what it acts on, and whether the meanings of its inputs and outputs are preserved.
