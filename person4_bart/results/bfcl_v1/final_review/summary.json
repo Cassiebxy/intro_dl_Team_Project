@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "final_delivery_BFCL_42case.zip": "04806861717afad881753388ba80f248869b4af51016a3d41e21fc8d6eed4a15",
+    "pairs_test.jsonl": "e3c0a6d70e7e18776776d1c3d7e8b72bcd9ce8f9e21cf2ce7d854ce0a9ac1695",
+    "generalization_rewrites.jsonl": "aff90210f1e30fb08a51080e8233df9a896e1ed16e5141b21dde819a7b850eee",
+    "cues.jsonl": "f664c896c10a285c664ea24fd77e2284df17bb86ccf9f6c268db6a7cfa789e3c"
+  },
+  "descriptions": 114,
+  "source_descriptions": 19,
+  "source_groups": 13,
+  "literal_evidence_counts": {
+    "exact_canonical": 72,
+    "verbatim_input_with_cue": 42
+  },
+  "cue_status_counts": {
+    "not_applicable": 19,
+    "removed": 53,
+    "retained": 42
+  },
+  "cue_exposure": {
+    "table3_cue_1": true,
+    "person4_wording_01": false,
+    "person4_wording_03": false,
+    "person4_maintenance_02": false,
+    "person4_social_02": false
+  },
+  "final_bart_requests": 2016,
+  "linked_requests_by_condition": {
+    "clean_normalized": 168,
+    "normalized": 840
+  },
+  "human_review": {
+    "status": "no_reviewer_labels_supplied"
+  }
+}
