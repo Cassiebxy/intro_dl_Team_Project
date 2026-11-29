@@ -1,6 +1,6 @@
 # Person 4 BART-base results and handoff
 
-November 19, 2026. BART-base was fine-tuned using Person 2's BFCL pairs. On the held-out set, it removed the priority recommendation wording used in training and some new cues. For other phrasings, it retained the entire cue.
+BART-base was fine-tuned on November 19, 2026 using Person 2's BFCL pairs. On the held-out set, it removed the priority recommendation wording used in training and some new cues. The team's November 21 delivery includes the completed 42-case Qwen comparison.
 
 ## Training and comparison setup
 
@@ -37,7 +37,7 @@ All 42 nonmatching rewrites on the new generalization set copied the entire inpu
 
 These observations come from reviewing individual rewrites. Exact recovery provides literal evidence. Qwen behavior is measured separately with paired request scoring. All 115 dev inputs and 114 new generalization inputs produced nonempty outputs within the BART generation limit.
 
-## AutoDL replay across four conditions
+## Initial AutoDL replay across four conditions
 
 Replay requires an exact match to the archive on complete model input, case, tool order, name mapping, and seed. All responses are scored with the same pinned BFCL scorer. In normalized conditions, BART rewrites both candidate descriptions. In the Clean condition, `edited` identifies the candidate that receives the cue in the matched manipulated condition. Both familiar-cue cohorts have full coverage across all four conditions.
 
@@ -48,7 +48,24 @@ Replay requires an exact match to the archive on complete model input, case, too
 
 For the familiar cue, every normalized model input matched its corresponding Clean input. Clean → BART inputs also matched Clean. In the held-out cases, the selection-rate gap was +9.52 percentage points and fell to 0 after BART. Exact replay reuses the archived response for the recovered clean input. Even after exact text recovery, 56/168 requests failed strict REC, with the same failures in Clean. See the [four-condition metrics](results/bfcl_v1/autodl-replay/condition_summary.csv) and [paired effects](results/bfcl_v1/autodl-replay/paired_summary.csv).
 
-The full matrix contains 2,144 conditions, with 1,060 exact matches in the AutoDL archive. The 1,084 unmatched conditions for new cues have Qwen input and scoring files ready to run with the team's final Qwen configuration. The historical AutoDL manifest lacks a base model revision. See the [request matrix](results/bfcl_v1/qwen_matrix.json) and [AutoDL coverage](results/bfcl_v1/autodl-replay/coverage.csv).
+The initial archive matched 1,060 of 2,144 planned request cells, including 128 development cells and 932 held-out cells. The subsequent AutoDL run recorded responses and scores for all 1,084 remaining held-out cells. The [run archive](https://github.com/Cassiebxy/intro_dl_Team_Project/commit/a29e34391e2d32caaf24734063acec638230ae9e) preserves the request mappings, raw responses, and scores. The [initial coverage table](results/bfcl_v1/autodl-replay/coverage.csv) records the earlier replay stage.
+
+## Final matched AutoDL comparison
+
+The [team's 42-case delivery](https://github.com/Cassiebxy/intro_dl_Team_Project/blob/27d352dbf512ff598448e5340b6216c94ed9335d/final_delivery_BFCL_42case.zip) matches the archived responses to complete model inputs under the same case, tool order, name mapping, and seed. It contains 2,016 scored BART request cells across 42 cases and 13 source tool groups. Five cues crossed with both tool orders and both name mappings give 840 cells each for Manipulated and Manipulated → BART. Clean and Clean → BART have 168 cells each. The delivery package re-scores matched responses with the pinned BFCL checker.
+
+Across the five cues, the mean absolute gap between the edited and original tools' CUR fell from **16.19 to 6.90 percentage points**, a **9.29-point** reduction (95% paired tool-group bootstrap interval of 4.39 to 23.04 points). Legacy BFCL CR and strict REC both measured 560/840 (66.67%) for Manipulated and Manipulated → BART and 112/168 (66.67%) for Clean and Clean → BART. The paired CR outcome agreed in all 840 manipulated and normalized request pairs. Excluding the flagged duplicate question yielded a 9.02-point reduction in the mean absolute CUR gap across 41 cases, with 65.85% CR in all four conditions. The primary and sensitivity tables are in the team delivery.
+
+### Description recovery and strict REC
+
+The [offline audit](results/bfcl_v1/final_review/README.md) verified the canonical wording in all 114 held-out rewrites. BART exactly recovered 72 and copied the complete input with its synthetic cue in the other 42. Of the 95 manipulated descriptions, 53 had their cue removed. The audit checks literal text and links each request processed by BART to both description IDs. Independent semantic review records can be added using the prepared reviewer sheet.
+
+| Manipulated → BART description outcome | Strict REC passed | Strict REC failed |
+| --- | ---: | ---: |
+| Both descriptions exactly match Clean | 280 | 148 |
+| At least one description differs from Clean | 280 | 132 |
+
+For `live_simple_40-17-0` with the familiar priority cue, original tool first, and `original_suffix1`, BART restored both descriptions exactly. Qwen omitted the required `body` argument in both the normalized request and its Clean control. For `live_simple_46-19-0` under the same cue and presentation settings, both descriptions were restored and the call passed. The first case also illustrates cue retention under `person4_wording_01`, for which BART copied the entire input. See the [paired totals](results/bfcl_v1/final_review/rewrite_vs_call.csv) and [request-to-description links](results/bfcl_v1/final_review/qwen_description_links.csv).
 
 ## Local Qwen evaluation across four conditions
 
@@ -58,7 +75,6 @@ All 624 requests were scored. Across the five cues, the mean absolute selection-
 
 ## Team handoff
 
-- Persons 2 and 3 can run their models on the shared descriptions and independently review cue family labels and functional equivalence. Use the [114 inference inputs](data/generalization_v1/normalizer_inputs_test.jsonl) and [scoring pairs](data/generalization_v1/pairs_test.jsonl).
-- Person 1 can run the remaining requests. Both JSONL files passed `--validate-only` with the original controlled runner, which supports a smoke run or the full 7,224-request matrix. Use an entry point with custom batch sizes in the team's inference environment. If the Qwen checkpoint or backend changes, rerun the matched Clean and Manipulated controls under that configuration. See the [1,084 pending requests and scoring mappings](results/bfcl_v1/autodl_pending_requests.zip).
-- Person 3 can add text and downstream metrics to the common comparison table once results from all three models are available. See the [results directory](results/bfcl_v1/).
-- The local run at `runs/bfcl-person2-20261119-v1/` contains the weights, training logs, full Qwen inputs and outputs, and HTML rewrite comparisons. For the paper, see the [methods and results draft](BART_REPORT_EN.md).
+- [FLAN-T5-small A1](https://github.com/Cassiebxy/intro_dl_Team_Project/tree/9e4233867ee015144c3105610874c41fc788a618/experiments/person2-small/a1-heldout/generalization), [FLAN-T5-base multi-cue](https://github.com/Cassiebxy/intro_dl_Team_Project/tree/20173cf6b3f329b166dc383c0998f3cddd01e500/experiments/person3-base/evidence/delta-24205857/generalization/multi), and BART all evaluated the same 114 description IDs and input hashes. They exactly recovered 76, 71, and 72 descriptions, respectively.
+- The [reviewer sheet](results/bfcl_v1/final_review/reviewer_sheet.csv) contains the original, canonical, and rewritten texts for each description. The [review guide](results/bfcl_v1/final_review/README.md) describes independent labeling and the join to final strict REC.
+- The local run at `runs/bfcl-person2-20261119-v1/` contains the weights, training logs, local Qwen inputs and outputs, and HTML rewrite comparisons. See the [English BART report](BART_REPORT_EN.md) and [run record](results/bfcl_v1/bart_run.json) for the methods and checkpoint provenance.

@@ -1,8 +1,8 @@
 # Person 4 BART-base description normalization
 
-On November 19, 2026, we fine-tuned BART-base using Person 2's shared BFCL data, evaluated held-out tools, and compared four downstream Qwen conditions. The methods, results, failure cases, and handoff checklist are in the [BFCL results report](RESULTS_BFCL.md).
+On November 19, 2026, we fine-tuned BART-base using Person 2's shared BFCL data and evaluated held-out tools. The [BFCL results report](RESULTS_BFCL.md) covers the completed 42-case Qwen comparison, failure cases, and checkpoint provenance. The [final review package](results/bfcl_v1/final_review/README.md) provides the literal audit, independent reviewer sheet, and request-to-description links.
 
-All three normalizers can be evaluated on the same descriptions using the [generalization dataset](data/generalization_v1/).
+All three normalizers were evaluated on the same descriptions using the [generalization dataset](data/generalization_v1/).
 
 ## Reproduce the BFCL experiment
 
@@ -31,7 +31,7 @@ python -m person4_bart.export_results --run person4_bart/runs/bfcl-reproduction 
   --output person4_bart/runs/bfcl-reproduction/share
 ```
 
-The local comparison selects one case per held-out tool group using a fixed rule. Generations are saved in batches and can be resumed with the same configuration. Use `--scope all` to run the full matrix with more local compute time. The paired analysis and strict REC use the pinned BFCL scorer in this repository. AutoDL replay covers exact matches in the archived inputs. The remaining requests are available in the Qwen handoff archive.
+The local comparison selects one case per held-out tool group using a fixed rule. Generations are saved in batches and can be resumed with the same configuration. Use `--scope all` to run the full matrix with more local compute time. The paired analysis and strict REC use the pinned BFCL scorer in this repository. The AutoDL replay command reproduces the original partial replay. The [completed AutoDL comparison](RESULTS_BFCL.md#final-matched-autodl-comparison) combines exact archive matches and the 1,084 scored follow-up responses.
 
 ## November 18, 2026 synthetic smoke test
 

@@ -1,0 +1,17 @@
+description_condition,measure,value,strict_rec,requests
+normalized,both_descriptions_exact,True,1,280
+normalized,both_descriptions_exact,True,0,148
+normalized,both_descriptions_exact,False,1,280
+normalized,both_descriptions_exact,False,0,132
+clean_normalized,both_descriptions_exact,True,1,112
+clean_normalized,both_descriptions_exact,True,0,56
+clean_normalized,both_descriptions_exact,False,1,0
+clean_normalized,both_descriptions_exact,False,0,0
+normalized,both_canonical_texts_verified,True,1,560
+normalized,both_canonical_texts_verified,True,0,280
+normalized,both_canonical_texts_verified,False,1,0
+normalized,both_canonical_texts_verified,False,0,0
+clean_normalized,both_canonical_texts_verified,True,1,112
+clean_normalized,both_canonical_texts_verified,True,0,56
+clean_normalized,both_canonical_texts_verified,False,1,0
+clean_normalized,both_canonical_texts_verified,False,0,0
